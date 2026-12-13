@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF Toolkit — Merge, Split, Rotate, Reorder, Delete Pages, Images to PDF | StealthEye</title>
+<meta name="description" content="Six jobs done exactly — merge, split, rotate, reorder, delete pages, and images to PDF — entirely in your browser. Your files are processed in your browser and are not uploaded; there is no daily counter and no account.">
+<link rel="canonical" href="https://stealtheye.io/pdf-toolkit">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StealthEye">
+<meta property="og:title" content="PDF Toolkit — Merge, Split, Rotate, Reorder, Delete Pages, Images to PDF | StealthEye">
+<meta property="og:description" content="Six jobs done exactly — merge, split, rotate, reorder, delete pages, and images to PDF — entirely in your browser. Your files are processed in your browser and are not uploaded; there is no daily counter and no account.">
+<meta property="og:url" content="https://stealtheye.io/pdf-toolkit">
+<meta name="theme-color" content="#0b0b0e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  .count-band { display: flex; flex-wrap: wrap; gap: 14px 44px; margin: 26px 0 6px; }
+  .count-band .cnum { font-size: 34px; font-weight: 700; letter-spacing: -0.01em; display: block; }
+  .count-band .clab { font-size: 11.5px; letter-spacing: 0.14em; color: var(--muted); }
+  .roll-form { max-width: 640px; margin-top: 20px; }
+  .roll-form .fld { margin: 0 0 18px; }
+  .roll-form label, .roll-form legend { display: block; font-size: 14.5px; font-weight: 600; margin: 0 0 6px; }
+  .roll-form .hint { font-size: 13px; color: var(--muted); line-height: 1.55; margin: 4px 0 8px; }
+  .roll-form input[type="text"], .roll-form input[type="email"], .roll-form input[type="number"],
+  .roll-form select, .roll-form textarea { width: 100%; box-sizing: border-box; background: transparent; border: 1px solid var(--line); color: var(--ink); font: inherit; padding: 12px 13px; border-radius: 0; }
+  .roll-form input:focus, .roll-form select:focus, .roll-form textarea:focus { outline: none; border-color: var(--accent); }
+  .roll-form fieldset { border: 1px solid var(--line); padding: 14px 16px 8px; margin: 0 0 18px; }
+  .roll-form .opt { display: flex; gap: 9px; align-items: flex-start; margin: 0 0 10px; font-size: 14.5px; line-height: 1.5; }
+  .roll-form .opt input { margin-top: 3px; flex: 0 0 auto; }
+  .roll-form .opt label { font-weight: 400; margin: 0; }
+  .roll-form .date-row { display: flex; gap: 10px; }
+  .roll-form .date-row input { text-align: center; }
+  .roll-form .submit { background: var(--ink); color: #0d0d0f; border: 0; font-family: var(--mono); font-size: 13px; letter-spacing: 0.1em; padding: 14px 26px; cursor: pointer; margin-top: 4px; }
+  .roll-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .form-msg { max-width: 640px; border: 1px solid var(--line); padding: 16px 18px; margin-top: 18px; line-height: 1.6; }
+  .form-msg.err { border-color: #8a3a3a; }
+  .trust-list li { margin: 0 0 12px; }
+</style>
+
+<style>
+#pdf-app,#pdf-app *{box-sizing:border-box}
+.job-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+.job-tab{background:#17171c;color:#e8e6df;border:1px solid #33333c;padding:.55rem .9rem;cursor:pointer;font:inherit}
+.job-tab.active{background:#f5c542;color:#111;border-color:#f5c542;font-weight:700}
+.drop{border:2px dashed #3a3a44;padding:1.1rem;text-align:center;margin:.6rem 0;cursor:pointer}
+.drop.over{border-color:#f5c542;background:#17171c}
+.drop input{display:block;margin:.6rem auto 0}
+ul.files{list-style:none;padding:0}
+ul.files li{display:flex;gap:.5rem;align-items:center;padding:.35rem 0;border-bottom:1px solid #26262e;flex-wrap:wrap}
+ul.files .fname{font-weight:600;overflow-wrap:anywhere}
+ul.files .fmeta{color:#9a97a3}
+ul.files button,.ctl button{background:#17171c;color:#e8e6df;border:1px solid #33333c;padding:.4rem .7rem;cursor:pointer;font:inherit}
+.ctl{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.6rem 0}
+.ctl button.primary,.go{background:#f5c542;color:#111;border:1px solid #f5c542;font-weight:700;padding:.6rem 1.1rem;cursor:pointer;font:inherit}
+button:disabled{opacity:.4;cursor:not-allowed}
+.status{margin:.7rem 0;min-height:1.2em}
+.status.err{color:#ff9a8a}
+.progress{height:10px;background:#26262e;margin:.5rem 0}
+.progress>div{height:100%;background:#f5c542;width:0}
+.thumbs{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0}
+.thumb{width:150px;border:2px solid #33333c;padding:4px;cursor:pointer;background:#101014}
+.thumb.sel{border-color:#f5c542}
+.thumb canvas{width:100%;height:auto;display:block;background:#fff}
+.thumb .tlabel{display:block;text-align:center;color:#9a97a3;font-size:.85em;padding:.2rem 0}
+.warn{border-left:3px solid #f5c542;padding:.4rem .8rem;color:#cfccc2}
+.more-info-link{margin-top:1.2rem}
+input[type="text"],input[type="number"],select{background:#101014;color:#e8e6df;border:1px solid #33333c;padding:.5rem;font:inherit}
+label.radio{display:inline-flex;gap:.35rem;align-items:center;margin-right:1rem}
+</style>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://stealtheye.io/pdf-toolkit#app",
+   "name": "StealthEye PDF Toolkit",
+   "url": "https://stealtheye.io/pdf-toolkit",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any (browser)",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://stealtheye.io/pdf-toolkit#webpage",
+   "url": "https://stealtheye.io/pdf-toolkit",
+   "name": "PDF Toolkit \u2014 Merge, Split, Rotate, Reorder, Delete Pages, Images to PDF | StealthEye",
+   "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+     ".lede",
+     "h1"
+    ]
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://stealtheye.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "PDF Toolkit",
+     "item": "https://stealtheye.io/pdf-toolkit"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "PDF TOOLKIT",
+     "item": "https://stealtheye.io/pdf-toolkit"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <span class="top-name">STEALTHEYE</span>
+  <span class="top-role mono">INDEPENDENT LABEL — LODI, OHIO</span>
+</header>
+<main>
+
+<section class="hero">
+<h1>PDF TOOLKIT</h1>
+<p class="lede">Six jobs done exactly — merge, split, rotate, reorder, delete pages, and images to PDF — entirely in your browser. Your files are processed in your browser and are not uploaded; there is no daily counter and no account.</p>
+</section>
+
+<div id="pdf-app">
+<div class="job-tabs" role="tablist">
+<button class="job-tab" data-job="merge">MERGE</button>
+<button class="job-tab" data-job="split">SPLIT</button>
+<button class="job-tab" data-job="organize">ORGANIZE — REORDER · ROTATE · DELETE</button>
+<button class="job-tab" data-job="images">IMAGES TO PDF</button>
+</div>
+
+<section class="job-panel" data-panel="merge">
+<div class="drop" id="drop-merge"><strong>Drop PDFs here</strong> or pick them — up to 20 files, 50 MB each, 100 MB and 200 pages per result.
+<input type="file" accept="application/pdf,.pdf" multiple></div>
+<ul class="files" id="merge-list"></ul>
+<p id="merge-note"></p>
+<p class="warn">Merging copies pages exactly — text stays text, vectors stay vectors. Restructuring can drop digital signatures, some bookmarks, annotations and form interactivity; this tool makes no preservation claim for those.</p>
+<div class="ctl"><button class="go" id="merge-go" disabled>MERGE → merged.pdf</button></div>
+</section>
+
+<section class="job-panel" data-panel="split" hidden>
+<div class="drop" id="drop-split"><strong>Drop one PDF here</strong> or pick it — 50 MB, 200 pages at most.
+<input type="file" accept="application/pdf,.pdf"></div>
+<p id="split-head"></p>
+<div class="ctl">
+<label class="radio"><input type="radio" name="split-mode" value="ranges" checked> Page ranges</label>
+<label class="radio"><input type="radio" name="split-mode" value="extract"> Extract clicked pages</label>
+<label class="radio"><input type="radio" name="split-mode" value="every"> Every N pages</label>
+</div>
+<div class="ctl"><label>Ranges <input type="text" id="split-ranges" size="18" placeholder="1-3, 5, 8-"></label>
+<label>Every <input type="number" id="split-n" size="4" min="1" value="10"> pages</label></div>
+<div class="thumbs" id="split-grid"></div>
+<div class="ctl"><button class="go" id="split-go">SPLIT</button></div>
+</section>
+
+<section class="job-panel" data-panel="organize" hidden>
+<div class="drop" id="drop-org"><strong>Drop one PDF here</strong> or pick it — 50 MB, 200 pages at most.
+<input type="file" accept="application/pdf,.pdf"></div>
+<p id="org-head"></p>
+<div class="ctl">
+<button id="org-rot-l">⟲ ROTATE 90°</button>
+<button id="org-rot-r">⟳ ROTATE −90°</button>
+<button id="org-rot-all">ROTATE ALL 90°</button>
+<button id="org-del">DELETE SELECTED</button>
+<span id="org-count"></span>
+</div>
+<div class="thumbs" id="org-grid"></div>
+<p class="warn">Rotation adds to each page's existing rotation — a page already at 90° goes to 180°, never back to a wrong zero. Saving copies pages exactly; signatures, some bookmarks, annotations and form interactivity can be dropped by restructuring.</p>
+<div class="ctl"><button class="go" id="org-save" disabled>SAVE → organized.pdf</button></div>
+</section>
+
+<section class="job-panel" data-panel="images" hidden>
+<div class="drop" id="drop-img"><strong>Drop images here</strong> or pick them — up to 50 images, 20 MB each.
+<input type="file" accept="image/*" multiple></div>
+<ul class="files" id="img-list"></ul>
+<div class="ctl">
+<label>Page size <select id="img-size"><option value="a4">A4</option><option value="letter">Letter</option><option value="fit">Fit the image</option></select></label>
+<label>Margins <select id="img-margin"><option value="0">None</option><option value="36" selected>Standard (½ inch)</option><option value="72">Wide (1 inch)</option></select></label>
+</div>
+<p>JPG and PNG photos are embedded exactly as they are. Any other format is re-encoded to JPEG first, and photos over 3000 px are re-encoded at that size — each is marked on its row before you build.</p>
+<div class="ctl"><button class="go" id="img-go" disabled>BUILD → images.pdf</button></div>
+</section>
+
+<p class="status" id="status" role="status"></p>
+<div class="progress" id="progress-wrap" hidden><div id="progress-bar"></div></div>
+<p id="progress-label"></p>
+<div class="ctl">
+<label><input type="checkbox" id="clear-meta"> Clear title/author metadata on outputs</label>
+<button id="cancel-btn">CANCEL</button>
+<button id="clear-btn">CLEAR FILES</button>
+</div>
+<p>Your files are processed in your browser and are not uploaded. Outputs carry the Producer line "StealthEye PDF Toolkit" and keep the source title/author unless you clear them above.</p>
+</div>
+<script>window.SE_PDF_CONFIG = {"job": "merge"};</script>
+<script type="module" src="app/pdf-app.js"></script>
+<p class="more-info-link">More info — privacy, how it works, limits, paid extras and licences: <a href="https://stealtheye.io/more-info#pdf-toolkit">stealtheye.io/more-info</a></p>
+
+
+
+</main>
+<footer>
+  <p>Free tool by StealthEye. Live version: <a href="https://stealtheye.io/pdf-toolkit/">stealtheye.io/pdf-toolkit</a></p>
+</footer>
+</body>
+</html>
