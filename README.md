@@ -2,7 +2,7 @@
 
 Free PDF tools that run entirely in the browser: merge, split, rotate, reorder and delete pages, and turn images into a PDF. Six lossless structural jobs. Files never leave the device, there is no daily counter, and the tool works offline after the first visit. It does not compress, OCR, convert to Word, or unlock password-protected files, and it says so.
 
-Live version: https://stealtheye.io/pdf-toolkit
+Live version: https://stealtheye.io/pdf-toolkit?utm_source=github&utm_medium=oss&utm_campaign=pdf-toolkit
 
 ## Run it
 
